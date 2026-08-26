@@ -40,7 +40,6 @@ const Login: React.FC = () => {
     setIsLoading(true);
     try {
       await login(data.email, data.password, 'user'); // Always login as user
-      navigate('/');
     } catch (error) {
       // Error is handled in the context
     } finally {
@@ -78,7 +77,7 @@ const Login: React.FC = () => {
           <p className="mt-2 text-lg text-white/80 text-shadow">Sign in to your account</p>
         </div>
         
-        <div className="glass-heavy rounded-2xl shadow-2xl p-8 hover-glow slide-in-left">
+        <div className="glass-heavy form-panel rounded-2xl shadow-2xl p-8 hover-glow slide-in-left">
           <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-white mb-2">
@@ -122,7 +121,7 @@ const Login: React.FC = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="btn-gradient w-full flex justify-center py-4 px-4 border border-transparent rounded-lg shadow-2xl text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all hover-lift"
+              className="btn-gradient login-submit-button w-full flex justify-center py-4 px-4 border border-transparent rounded-lg shadow-2xl text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-white/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all hover-lift"
             >
               {isLoading ? (
                 <>
@@ -134,6 +133,12 @@ const Login: React.FC = () => {
               )}
             </button>
           </form>
+
+          <div className="mt-4 text-center">
+            <Link to="/forgot-password" className="text-sm font-medium text-white underline hover:text-white/80">
+              Forgot password?
+            </Link>
+          </div>
 
           <div className="mt-6 text-center">
             <p className="text-sm text-white/80">

@@ -198,7 +198,7 @@ const Projects: React.FC = () => {
                     href={project.projectLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center w-full px-4 py-3 bg-gradient-to-r from-custom-500 to-custom-600 text-white rounded-xl hover:from-custom-600 hover:to-custom-700 transition-all font-medium"
+                    className="btn-gradient inline-flex items-center justify-center w-full px-4 py-3 text-white rounded-xl transition-all font-medium"
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
                     View Live Project

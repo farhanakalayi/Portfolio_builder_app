@@ -1,12 +1,41 @@
 import React from 'react';
 import { Portfolio } from '../types';
-import { Mail, MapPin, Calendar, Star, Code, Briefcase, Camera } from 'lucide-react';
+import { Mail, Star, Code, Briefcase, Camera, ExternalLink, Share2 } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 interface ProfessionalTemplateProps {
   portfolio: Portfolio;
 }
 
-const ProfessionalTemplate: React.FC<ProfessionalTemplateProps> = ({ portfolio }) => (
+const ProfessionalTemplate: React.FC<ProfessionalTemplateProps> = ({ portfolio }) => {
+  const imageUrl = portfolio.profileImage?.startsWith('http')
+    ? portfolio.profileImage
+    : portfolio.profileImage
+      ? `http://localhost:5000${portfolio.profileImage}`
+      : undefined;
+
+  const handleShare = async () => {
+    const shareData = {
+      title: `${portfolio.name} | Portfolio`,
+      text: `View ${portfolio.name}'s portfolio`,
+      url: window.location.href,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        toast.success('Portfolio link copied');
+      }
+    } catch (error) {
+      if ((error as DOMException).name !== 'AbortError') {
+        toast.error('Unable to share portfolio');
+      }
+    }
+  };
+
+  return (
   <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
     {/* Animated background particles */}
     <div className="absolute inset-0 overflow-hidden">
@@ -25,7 +54,7 @@ const ProfessionalTemplate: React.FC<ProfessionalTemplateProps> = ({ portfolio }
           <div className="relative group">
             {portfolio.profileImage ? (
               <img
-                src={(portfolio.profileImage.startsWith('http') ? portfolio.profileImage : 'http://localhost:5000' + portfolio.profileImage) + '?t=' + Date.now()}
+                src={`${imageUrl}?t=${Date.now()}`}
                 alt={portfolio.name}
                 className="w-32 h-32 rounded-full object-cover border-4 border-white/20 shadow-2xl group-hover:border-blue-400/50 transition-all duration-300"
               />
@@ -63,10 +92,19 @@ const ProfessionalTemplate: React.FC<ProfessionalTemplateProps> = ({ portfolio }
                 <Star className="w-4 h-4" />
                 Professional
               </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 bg-purple-500/20 text-purple-200 rounded-full text-sm border border-purple-400/30">
+                <span className="inline-flex items-center gap-1 px-3 py-1 bg-purple-500/20 text-purple-200 rounded-full text-sm border border-purple-400/30">
                 <Code className="w-4 h-4" />
                 Developer
               </span>
+              <button
+                type="button"
+                onClick={handleShare}
+                title="Share portfolio"
+                className="inline-flex items-center gap-1 px-3 py-1 bg-white/10 !text-white rounded-full text-sm border border-white/20 hover:bg-white/20 transition-colors"
+              >
+                <Share2 className="w-4 h-4" />
+                Share
+              </button>
             </div>
           </div>
         </div>
@@ -83,6 +121,43 @@ const ProfessionalTemplate: React.FC<ProfessionalTemplateProps> = ({ portfolio }
           <p className="text-gray-300 leading-relaxed text-lg">
             {portfolio.bio}
           </p>
+        </div>
+
+        {/* Projects */}
+        <div className="mb-8 rounded-2xl border border-sky-200/80 bg-sky-100 p-5 shadow-xl shadow-sky-950/20 sm:p-6">
+          <h3 className="text-lg font-semibold text-sky-950 mb-4 flex items-center gap-2">
+            <span className="w-2 h-2 bg-sky-600 rounded-full"></span>
+            Featured Projects
+          </h3>
+          {portfolio.projects?.length ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {portfolio.projects.map((project) => (
+                <article key={project.id} className="overflow-hidden rounded-xl border border-sky-200 bg-white shadow-md shadow-sky-900/10">
+                  {project.image && <img src={project.image} alt={project.title} className="h-40 w-full object-cover" />}
+                  <div className="p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <h4 className="text-lg font-semibold text-slate-900">{project.title}</h4>
+                      {project.projectLink && (
+                        <a href={project.projectLink} target="_blank" rel="noopener noreferrer" title={`Open ${project.title}`} className="text-sky-700 hover:text-sky-950">
+                          <ExternalLink className="h-5 w-5" />
+                        </a>
+                      )}
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-700">{project.description}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {project.techStack.map((technology) => (
+                        <span key={technology} className="rounded-full bg-sky-100 px-2.5 py-1 text-xs text-sky-900 border border-sky-300">
+                          {technology}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <p className="text-sky-900/70">Projects will appear here once they are added.</p>
+          )}
         </div>
 
         {/* Skills Section */}
@@ -129,6 +204,7 @@ const ProfessionalTemplate: React.FC<ProfessionalTemplateProps> = ({ portfolio }
       </div>
     </div>
   </div>
-);
+  );
+};
 
 export default ProfessionalTemplate; 

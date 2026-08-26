@@ -10,3 +10,11 @@ export const loginValidation = [
   body('email').isEmail().withMessage('Valid email required'),
   body('password').notEmpty().withMessage('Password is required'),
 ];
+
+export const forgotPasswordValidation = [
+  body('email').isEmail().withMessage('Valid email required'),
+];
+
+export const resetPasswordValidation = [
+  body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters'),
+];

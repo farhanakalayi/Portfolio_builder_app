@@ -23,7 +23,7 @@
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  background: linear-gradient(135deg, #1a252f 0%, #2c3e50 25%, #34495e 50%, #5d6d7e 75%, #85929e 100%);
+  background: linear-gradient(135deg, #06142f 0%, #0a2352 25%, #0d3475 50%, #124a93 75%, #1764b5 100%);
   background-attachment: fixed;
   min-height: 100vh;
   position: relative;
@@ -88,7 +88,7 @@ body::before {
 
 /* Animated Gradients */
 .animated-gradient {
-  background: linear-gradient(-45deg, #1a252f, #2c3e50, #34495e, #5d6d7e);
+  background: linear-gradient(-45deg, #06142f, #0a2352, #0d3475, #124a93);
   background-size: 400% 400%;
   animation: gradientShift 15s ease infinite;
 }
@@ -162,7 +162,7 @@ body::before {
 
 /* Button Styles */
 .btn-gradient {
-  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  background: linear-gradient(135deg, #062a6f 0%, #0b4aa2 100%);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
@@ -191,6 +191,47 @@ body::before {
 
 .btn-gradient:active {
   transform: translateY(-1px);
+}
+
+.login-submit-button {
+  background: #062a6f !important;
+}
+
+.form-panel {
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.template-card {
+  background: #000000;
+  border-color: rgba(186, 230, 253, 0.55);
+}
+
+.feature-card {
+  background: #000000 !important;
+  border-color: rgba(186, 230, 253, 0.55);
+}
+
+.home-section-heading,
+.home-section-subtitle {
+  color: #ffffff !important;
+}
+
+.public-template-badge {
+  color: #ffffff !important;
+}
+
+.modern-template-badge {
+  background: #111827 !important;
+  color: #ffffff !important;
+}
+
+.home-section-background {
+  background: linear-gradient(135deg, #062a6f 0%, #0b4aa2 100%) !important;
+}
+
+body.light-theme .template-card p {
+  color: #0f172a !important;
 }
 
 /* Card Styles */
@@ -408,6 +449,102 @@ body::before {
 ::selection {
   background: rgba(59, 130, 246, 0.3);
   color: white;
+}
+
+/* Theme toggle overrides */
+body.light-theme {
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #7dd3fc 100%);
+  color: #0f172a;
+}
+
+body.light-theme::before {
+  background:
+    radial-gradient(circle at 20% 80%, rgba(14, 116, 144, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+}
+
+body.light-theme .animated-gradient {
+  background: linear-gradient(-45deg, #e0f2fe, #bae6fd, #7dd3fc, #38bdf8);
+}
+
+body.light-theme .glass,
+body.light-theme .glass-heavy {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(14, 116, 144, 0.25);
+}
+
+body.light-theme .form-panel,
+body.light-theme .template-card,
+body.light-theme .feature-card {
+  background: #ffffff !important;
+  border-color: rgba(14, 116, 144, 0.3);
+}
+
+body.light-theme .text-white {
+  color: #0f172a !important;
+}
+
+body.light-theme .text-white\/80,
+body.light-theme .text-white\/70,
+body.light-theme .text-white\/60,
+body.light-theme nav svg {
+  color: #0f172a !important;
+}
+
+body.light-theme .text-slate-200,
+body.light-theme .text-slate-300,
+body.light-theme .text-slate-400,
+body.light-theme .text-slate-600,
+body.light-theme .text-slate-800,
+body.light-theme .text-gray-300,
+body.light-theme .text-gray-600,
+body.light-theme .text-gray-700 {
+  color: #0f172a !important;
+}
+
+body.light-theme form input,
+body.light-theme form textarea,
+body.light-theme form select,
+body.light-theme .form-input {
+  background: #062a6f !important;
+  color: #ffffff !important;
+  border-color: rgba(147, 197, 253, 0.65) !important;
+}
+
+body.light-theme .portfolio-field {
+  color: #ffffff !important;
+}
+
+body.light-theme .portfolio-link-icon {
+  color: #ffffff !important;
+}
+
+body.light-theme .portfolio-skill,
+body.light-theme .portfolio-template-badge {
+  color: #ffffff !important;
+}
+
+body.light-theme form input::placeholder,
+body.light-theme form textarea::placeholder,
+body.light-theme .form-input::placeholder {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+body.light-theme .upload-area {
+  background: #062a6f !important;
+  border-color: rgba(147, 197, 253, 0.65) !important;
+}
+
+body.light-theme .upload-area p,
+body.light-theme .upload-area svg {
+  color: #ffffff !important;
+}
+
+body.light-theme .btn-gradient,
+body.light-theme .login-submit-button,
+body.light-theme .create-portfolio-submit,
+body.light-theme .fixed.bg-blue-950 {
+  color: #ffffff !important;
 }
 
 /* Focus Styles */

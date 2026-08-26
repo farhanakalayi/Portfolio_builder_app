@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { portfolioService } from '../services/portfolio';
 import { projectService } from '../services/projects';
 import { Portfolio, Project } from '../types';
-import { Plus, HdmiPort as PortfolioIcon, FolderOpen, Eye, Edit, Trash2, Home } from 'lucide-react';
+import { Plus, HdmiPort as PortfolioIcon, FolderOpen, Eye, Edit, Trash2 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const Dashboard: React.FC = () => {
@@ -60,12 +60,6 @@ const Dashboard: React.FC = () => {
 
   return (
     <div className="space-y-8">
-      {/* Home Icon Navigation */}
-      <div className="flex justify-end">
-        <Link to="/" className="inline-flex items-center p-2 rounded-full bg-slate-800 hover:bg-slate-700 transition-colors shadow-lg mb-2" title="Go to Home">
-          <Home className="w-6 h-6 text-white" />
-        </Link>
-      </div>
       {/* Welcome Section */}
               <div className="glass-beautiful rounded-2xl p-8 text-white hover-glow fade-in">
           <h1 className="text-4xl font-bold mb-2 text-shadow">Welcome back, {user?.name}!</h1>

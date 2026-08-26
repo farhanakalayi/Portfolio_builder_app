@@ -201,10 +201,12 @@ const CreatePortfolio: React.FC = () => {
   ];
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateStyle>('modern');
 
+  const displayPreviewUrl = previewUrl ? (previewUrl.startsWith('blob:') || previewUrl.startsWith('http') ? previewUrl : `http://localhost:5000${previewUrl}`) : '';
+
   return (
-    <div className="min-h-screen bg-slate-900 py-8 px-4">
+    <div className="min-h-screen animated-gradient py-8 px-4">
       <div className="max-w-4xl mx-auto">
-        <div className="bg-slate-800 rounded-2xl overflow-hidden shadow-lg border border-slate-700">
+        <div className="form-panel rounded-2xl overflow-hidden shadow-lg">
           <div className="p-8 border-b border-slate-700">
             <h1 className="text-3xl font-bold text-white mb-2">{isEdit ? 'Edit Your Portfolio' : 'Create Your Portfolio'}</h1>
             <p className="text-slate-200 text-lg">Fill in the details to create your professional portfolio</p>
@@ -246,7 +248,7 @@ const CreatePortfolio: React.FC = () => {
               <textarea
                 {...register('bio')}
                 rows={4}
-                className="w-full px-4 py-3 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-900 text-white placeholder-slate-400"
+                className="portfolio-field w-full px-4 py-3 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-900 text-white placeholder-slate-400"
                 placeholder="Tell us about yourself..."
               />
               {errors.bio && <p className="mt-1 text-sm text-red-400">{errors.bio.message}</p>}
@@ -283,7 +285,7 @@ const CreatePortfolio: React.FC = () => {
                     {!previewUrl ? (
                       <div 
                         onClick={() => fileInputRef.current?.click()}
-                        className="border-2 border-dashed border-slate-600 rounded-lg p-8 text-center cursor-pointer hover:border-blue-500 transition-colors bg-slate-900 hover:bg-slate-800 group"
+                        className="upload-area border-2 border-dashed border-slate-600 rounded-lg p-8 text-center cursor-pointer hover:border-blue-500 transition-colors bg-slate-900 hover:bg-slate-800 group"
                       >
                         <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 border-2 border-dashed border-slate-500 flex items-center justify-center group-hover:border-blue-400 transition-colors">
                           <Upload className="w-8 h-8 text-slate-400 group-hover:text-blue-400 transition-colors" />
@@ -295,7 +297,7 @@ const CreatePortfolio: React.FC = () => {
                     ) : (
                       <div className="relative group">
                         <img
-                          src={previewUrl}
+                          src={displayPreviewUrl}
                           alt="Profile preview"
                           className="w-full h-48 object-cover rounded-lg border-2 border-slate-600"
                         />
@@ -342,7 +344,7 @@ const CreatePortfolio: React.FC = () => {
                     <input
                       {...register('profileImage')}
                       type="url"
-                      className="w-full px-4 py-3 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-900 text-white placeholder-slate-400"
+                      className="portfolio-field w-full px-4 py-3 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-900 text-white placeholder-slate-400"
                       placeholder="https://example.com/your-photo.jpg"
                       disabled={!!selectedFile}
                     />
@@ -365,7 +367,7 @@ const CreatePortfolio: React.FC = () => {
                     <input
                       {...register(`skills.${index}` as const)}
                       type="text"
-                      className="flex-1 px-4 py-3 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-900 text-white placeholder-slate-400"
+                      className="portfolio-field flex-1 px-4 py-3 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-900 text-white placeholder-slate-400"
                       placeholder="JavaScript, React, Node.js..."
                     />
                     {skillFields.length > 1 && (
@@ -402,11 +404,11 @@ const CreatePortfolio: React.FC = () => {
                       <input
                         {...register(`socialLinks.${index}` as const)}
                         type="url"
-                        className="w-full px-4 py-3 pl-10 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-900 text-white placeholder-slate-400"
+                        className="portfolio-field w-full px-4 py-3 pl-10 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-900 text-white placeholder-slate-400"
                         placeholder="https://linkedin.com/in/johndoe"
                       />
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Link className="h-5 w-5 text-slate-400" />
+                        <Link className="portfolio-link-icon h-5 w-5 text-slate-400" />
                       </div>
                     </div>
                     <button
@@ -473,7 +475,7 @@ const CreatePortfolio: React.FC = () => {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+                className="create-portfolio-submit flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
               >
                 {isLoading ? (
                   <>

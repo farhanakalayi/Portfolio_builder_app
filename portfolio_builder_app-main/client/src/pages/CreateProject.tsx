@@ -32,7 +32,11 @@ const schema = yup.object({
     .min(1, 'At least one technology is required')
     .required(),
   projectLink: yup.string().url('Invalid URL').required('Project link is required'),
-  image: yup.string().url('Invalid URL').required(),
+  image: yup
+    .string()
+    .transform((value) => (value === '' ? undefined : value))
+    .url('Invalid URL')
+    .optional(),
 });
 
 type FormData = yup.InferType<typeof schema>;
@@ -107,7 +111,7 @@ const CreateProject: React.FC = () => {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="bg-white rounded-xl shadow-lg border border-gray-100">
+      <div className="form-panel rounded-xl shadow-lg border border-sky-300/40">
         <div className="p-6 border-b border-gray-200">
           <h1 className="text-2xl font-bold text-gray-900">{isEdit ? 'Edit Project' : 'Add New Project'}</h1>
           <p className="text-gray-600 mt-2">{isEdit ? 'Update your project details' : 'Showcase your work and skills'}</p>
@@ -215,7 +219,7 @@ const CreateProject: React.FC = () => {
 
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Project Image URL
+              Project Image URL (Optional)
             </label>
             <div className="relative">
               <input
@@ -242,7 +246,7 @@ const CreateProject: React.FC = () => {
             <button
               type="submit"
               disabled={isLoading}
-              className="flex-1 px-6 py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+              className="btn-gradient flex-1 px-6 py-3 text-white rounded-lg disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
             >
               {isLoading ? (
                 <>

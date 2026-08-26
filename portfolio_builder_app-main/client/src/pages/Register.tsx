@@ -91,7 +91,7 @@ const Register: React.FC = () => {
           <p className="mt-2 text-lg text-white/80 text-shadow">Start building your professional portfolio</p>
         </div>
         
-        <div className="glass-heavy rounded-2xl shadow-2xl p-8 hover-glow slide-in-right">
+        <div className="glass-heavy form-panel rounded-2xl shadow-2xl p-8 hover-glow slide-in-right">
           <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
             <div>
               <label htmlFor="name" className="block text-sm font-medium text-white mb-2">

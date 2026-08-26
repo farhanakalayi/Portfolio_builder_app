@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
 import { IUser } from '../models/User';
 import { User } from '../models/User';
 import { generateToken } from '../utils/generateToken';
@@ -26,6 +27,7 @@ export const registerUser = async (req: Request, res: Response) => {
       _id: user._id,
       name: user.name,
       email: user.email,
+      role: user.role,
       token
     });
   } catch (err) {
@@ -55,10 +57,54 @@ export const loginUser = async (req: Request, res: Response) => {
       _id: user._id,
       name: user.name,
       email: user.email,
+      role: user.role,
       token
     });
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
+  }
+};
+
+export const forgotPassword = async (req: Request, res: Response) => {
+  const genericResponse = { message: 'If an account exists for that email, a password reset link has been created.' };
+
+  try {
+    const user = await User.findOne({ email: req.body.email }).select('+passwordResetToken +passwordResetExpires');
+    if (!user) return res.json(genericResponse);
+
+    const resetToken = crypto.randomBytes(32).toString('hex');
+    user.passwordResetToken = crypto.createHash('sha256').update(resetToken).digest('hex');
+    user.passwordResetExpires = new Date(Date.now() + 15 * 60 * 1000);
+    await user.save({ validateBeforeSave: false });
+
+    const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+    const resetUrl = `${clientUrl}/reset-password/${resetToken}`;
+    console.log(`Password reset URL for ${user.email}: ${resetUrl}`);
+
+    res.json({ ...genericResponse, resetUrl });
+  } catch (err) {
+    res.status(500).json({ message: 'Unable to create password reset link' });
+  }
+};
+
+export const resetPassword = async (req: Request, res: Response) => {
+  try {
+    const hashedToken = crypto.createHash('sha256').update(req.params.token).digest('hex');
+    const user = await User.findOne({
+      passwordResetToken: hashedToken,
+      passwordResetExpires: { $gt: new Date() },
+    }).select('+passwordResetToken +passwordResetExpires');
+
+    if (!user) return res.status(400).json({ message: 'Reset link is invalid or has expired' });
+
+    user.password = await bcrypt.hash(req.body.password, 10);
+    user.passwordResetToken = undefined;
+    user.passwordResetExpires = undefined;
+    await user.save();
+
+    res.json({ message: 'Password reset successful. You can now sign in.' });
+  } catch (err) {
+    res.status(500).json({ message: 'Unable to reset password' });
   }
 };
 export const getProfile = async (req: Request & { user?: IUser }, res: Response) => {

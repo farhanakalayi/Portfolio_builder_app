@@ -1,20 +1,32 @@
 import React from 'react';
-import { Link, Navigate } from 'react-router-dom';
-import { ArrowRight, HdmiPort as Portfolio, Star, Users, Zap, Sparkles, Code, Palette, Eye } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, HdmiPort as Portfolio, Star, Users, Zap, Sparkles, Code, Palette, Eye, Share2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { Button } from "../components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "../components/ui/dialog";
 
 const Home: React.FC = () => {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
 
-  // Remove the auto-redirect to dashboard
-  // if (user) {
-  //   return <Navigate to="/dashboard" replace />;
-  // }
+  const handleSharePortfolio = async () => {
+    const portfolioUrl = `${window.location.origin}/portfolios`;
+    const shareData = {
+      title: 'ProfileNest Portfolios',
+      text: 'Explore my portfolio on ProfileNest.',
+      url: portfolioUrl,
+    };
+
+    if (navigator.share) {
+      await navigator.share(shareData);
+      return;
+    }
+
+    await navigator.clipboard.writeText(portfolioUrl);
+    window.alert('Portfolio link copied to your clipboard.');
+  };
 
   return (
-    <div className="min-h-screen bg-slate-900 py-8 px-4">
+    <div className="min-h-screen animated-gradient py-8 px-4">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Floating Particles */}
         <div className="particles">
@@ -50,11 +62,11 @@ const Home: React.FC = () => {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
-                  to={user ? "/dashboard" : "/register"}
+                  to={loading || user ? "/dashboard" : "/register"}
                   className="btn-gradient inline-flex items-center px-8 py-4 border border-transparent text-base font-medium rounded-xl text-white shadow-2xl hover-lift"
                 >
                   <Sparkles className="mr-2 w-5 h-5" />
-                  {user ? "Dashboard" : "Get Started Free"}
+                  {loading ? "Checking account..." : user ? "View Dashboard" : "Get Started Free"}
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
                 <Link
@@ -70,36 +82,53 @@ const Home: React.FC = () => {
         </div>
 
         {/* Features Section */}
-        <div className="py-24 bg-white/95 backdrop-blur-md relative z-10">
+        <div className="home-section-background py-24 backdrop-blur-md relative z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16 fade-in">
-              <h2 className="text-3xl font-bold text-slate-800 mb-4">Why Choose ProfileNest?</h2>
-              <p className="text-lg text-slate-600">Everything you need to create a professional online presence</p>
+              <h2 className="home-section-heading text-3xl font-bold mb-4">Why Choose ProfileNest?</h2>
+              <p className="home-section-subtitle text-lg">Everything you need to create a professional online presence</p>
             </div>
             
             <div className="grid md:grid-cols-3 gap-8">
-              <div className="text-center p-8 rounded-2xl glass-heavy hover-lift card-hover slide-in-left">
+              <div className="text-center p-8 rounded-2xl glass-heavy feature-card hover-lift card-hover slide-in-left">
                 <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mb-6 pulse-slow">
                   <Zap className="w-8 h-8 text-blue-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-slate-800 mb-4">Easy to Use</h3>
-                <p className="text-slate-600">No coding required. Build your portfolio with our intuitive drag-and-drop interface.</p>
+                <h3 className="text-xl font-semibold text-white mb-4">Easy to Use</h3>
+                <p className="text-white">No coding required. Build your portfolio with our intuitive drag-and-drop interface.</p>
               </div>
               
-              <div className="text-center p-8 rounded-2xl glass-heavy hover-lift card-hover fade-in" style={{animationDelay: '0.2s'}}>
+              <div className="text-center p-8 rounded-2xl glass-heavy feature-card hover-lift card-hover fade-in" style={{animationDelay: '0.2s'}}>
                 <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full mb-6 pulse-slow">
                   <Star className="w-8 h-8 text-emerald-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-slate-800 mb-4">Beautiful Templates</h3>
-                <p className="text-slate-600">Choose from professionally designed templates that make you stand out.</p>
+                <h3 className="text-xl font-semibold text-white mb-4">Beautiful Templates</h3>
+                <p className="text-white">Choose from professionally designed templates that make you stand out.</p>
               </div>
               
-              <div className="text-center p-8 rounded-2xl glass-beautiful hover-lift card-hover slide-in-right">
+              <div className="text-center p-8 rounded-2xl glass-beautiful feature-card hover-lift card-hover slide-in-right">
                 <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-custom-400 to-custom-600 rounded-full mb-6 pulse-glow neon-glow">
                   <Users className="w-8 h-8 text-white" />
                 </div>
-                <h3 className="text-xl font-semibold text-slate-800 mb-4">Share & Connect</h3>
-                <p className="text-slate-600">Share your portfolio with employers and connect with other professionals.</p>
+                <h3 className="text-xl font-semibold text-white mb-4">Share & Connect</h3>
+                <p className="text-white mb-6">Share your portfolio with employers and connect with other professionals.</p>
+                <div className="flex flex-col gap-3">
+                  <button
+                    type="button"
+                    onClick={handleSharePortfolio}
+                    className="btn-gradient inline-flex items-center justify-center px-4 py-2 text-white rounded-lg text-sm font-medium transition-colors hover-lift"
+                  >
+                    <Share2 className="w-4 h-4 mr-2" />
+                    Share Portfolio
+                  </button>
+                  <Link
+                    to="/portfolios"
+                    className="inline-flex items-center justify-center px-4 py-2 border border-white/40 text-white rounded-lg text-sm font-medium hover:bg-white/10 transition-colors"
+                  >
+                    <Users className="w-4 h-4 mr-2" />
+                    Connect with Professionals
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -130,11 +159,11 @@ const Home: React.FC = () => {
         </div>
 
         {/* Templates Preview */}
-        <div className="py-24 bg-white/95 backdrop-blur-md relative z-10">
+        <div className="home-section-background py-24 backdrop-blur-md relative z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16 fade-in">
-              <h2 className="text-3xl font-bold text-slate-800 mb-4">Beautiful Templates</h2>
-              <p className="text-lg text-slate-600">Choose from ProfileNest's collection of professionally designed templates</p>
+              <h2 className="home-section-heading text-3xl font-bold mb-4">Beautiful Templates</h2>
+              <p className="home-section-subtitle text-lg">Choose from ProfileNest's collection of professionally designed templates</p>
             </div>
             
             <div className="grid md:grid-cols-3 gap-8">
@@ -212,7 +241,7 @@ const Home: React.FC = () => {
                   ]
                 }
               ].map((template, index) => (
-                <div key={template.name} className={`glass-heavy p-8 rounded-2xl hover-lift card-hover ${index === 0 ? 'slide-in-left' : index === 1 ? 'fade-in' : index === 2 ? 'slide-in-right' : index === 3 ? 'slide-in-left' : index === 4 ? 'fade-in' : 'slide-in-right'}`}>
+                <div key={template.name} className={`glass-heavy template-card p-8 rounded-2xl hover-lift card-hover ${index === 0 ? 'slide-in-left' : index === 1 ? 'fade-in' : index === 2 ? 'slide-in-right' : index === 3 ? 'slide-in-left' : index === 4 ? 'fade-in' : 'slide-in-right'}`}>
                   <div className={`aspect-video bg-gradient-to-br ${template.color} rounded-lg mb-6 flex items-center justify-center relative overflow-hidden`}>
                     <div className="absolute inset-0 bg-black/20"></div>
                     
@@ -247,8 +276,8 @@ const Home: React.FC = () => {
                       <span className="text-2xl">{template.icon}</span>
                     </div>
                   </div>
-                  <h3 className="text-xl font-semibold text-slate-800 mb-2">{template.name} Template</h3>
-                  <p className="text-slate-600">{template.desc}</p>
+                  <h3 className="text-xl font-semibold text-white mb-2">{template.name} Template</h3>
+                  <p className="text-sky-50">{template.desc}</p>
                 </div>
               ))}
             </div>

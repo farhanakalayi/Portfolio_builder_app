@@ -84,7 +84,7 @@ const AdminPanel: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-900 py-8 px-4">
+    <div className="min-h-screen animated-gradient py-8 px-4">
       <div className="max-w-6xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <div>
@@ -206,7 +206,7 @@ const AdminPanel: React.FC = () => {
         {/* Edit User Modal */}
         {editingUser && (
           <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-            <div className="bg-slate-800 rounded-xl p-6 w-full max-w-md text-white">
+            <div className="form-panel rounded-xl p-6 w-full max-w-md text-white">
               <h3 className="text-lg font-semibold text-white mb-4">Edit User</h3>
               <form
                 onSubmit={(e) => {

@@ -45,7 +45,7 @@ const PublicPortfolios: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+      <div className="min-h-screen animated-gradient flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-blue-600" />
       </div>
     );
@@ -202,7 +202,7 @@ const PublicPortfolios: React.FC = () => {
                   </div>
 
                   <div className="mt-4 flex items-center gap-2">
-                    <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
+                    <span className={`public-template-badge ${portfolio.templateStyle === 'modern' ? 'modern-template-badge' : ''} inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
                       portfolio.templateStyle === 'modern' ? 'bg-custom-500/20 text-custom-300' :
                       portfolio.templateStyle === 'minimal' ? 'bg-primary-500/20 text-primary-300' :
                       portfolio.templateStyle === 'creative' ? 'bg-accent-500/20 text-accent-300' :
